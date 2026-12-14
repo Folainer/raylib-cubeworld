@@ -11,8 +11,6 @@ void Block::draw(TextureManager& manager, Vector2 position)
         return;
     }
 
-    const int TILE_SIZE = 80;
-
     Texture2D& texture = manager.getTexture(type);
 
     Rectangle source = {

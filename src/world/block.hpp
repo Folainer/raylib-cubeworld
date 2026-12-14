@@ -11,8 +11,9 @@ class Block
     BlockType type;
 
     public:
+    static constexpr int TILE_SIZE = 80;
     Block(BlockType type);
-    
+
     void draw(TextureManager& manager, Vector2 position);
 };
 

@@ -1,8 +1,11 @@
+#include <string>
+#include <cmath>
 #include "raylib.h"
 #include "world/textureManager.hpp"
 #include "world/block_type.hpp"
 #include "world/block.hpp"
 #include "world/player.hpp"
+#include "world/world.hpp"
 
 int main(void)
 {
@@ -26,6 +29,8 @@ int main(void)
     Block b1(BlockType::Grass);
     Block b2(BlockType::Dirt);
 
+    World world(textureManager);
+
 
     SetTargetFPS(60);
 
@@ -44,22 +49,34 @@ int main(void)
 
             BeginMode2D(camera);
 
-            for (int i = -150; i < 150; i++)
-            {
-                b1.draw(textureManager, (Vector2){(float)i, 0.0f});
+            // for (int i = -150; i < 150; i++)
+            // {
+            //     b1.draw(textureManager, (Vector2){(float)i, 0.0f});
 
-                for (int j = 1; j < 50; j++)
-                {
-                    b2.draw(textureManager, (Vector2){(float)i, (float)j});
-                }
-            }
+            //     for (int j = 1; j < 50; j++)
+            //     {
+            //         b2.draw(textureManager, (Vector2){(float)i, (float)j});
+            //     }
+            // }
 
-            DrawRectangle(-100, -100, 200, 200, RED);
+            world.draw(camera);
+
+            DrawRectangleLinesEx(
+                (Rectangle){player.coords.x, player.coords.y, player.size.x, player.size.y},
+                3.0f,
+                RED
+            );
+
+            // DrawRectangle(-100, -100, 200, 200, RED);
             // DrawRectangle(100, 300, 100, 100, GREEN);
             // DrawTexture(grassTexture, 50, 50, WHITE);
+            
+            
+            EndMode2D();
             // DrawText("Congrats! You created your first window!", 190, 200, 20, LIGHTGRAY);
 
-            EndMode2D();
+            std::string text = "X: " + std::to_string((int)round(player.coords.x / Block::TILE_SIZE)) + "\tY: " + std::to_string((int)round(player.coords.y / Block::TILE_SIZE));
+            DrawText(text.c_str(), 20, 20, 20, BLUE);
 
         EndDrawing();
     }
