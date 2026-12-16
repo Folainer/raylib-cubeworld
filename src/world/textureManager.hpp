@@ -11,6 +11,13 @@ class TextureManager
     Texture2D oak;
     Texture2D leaves;
     Texture2D sand;
+    Texture2D stone;
+    Texture2D silverOre;
+    Texture2D ironOre;
+    Texture2D goldOre;
+    Texture2D coalOre;
+    Texture2D water;
+    Texture2D waterSurface;
 
     public:
     void load();

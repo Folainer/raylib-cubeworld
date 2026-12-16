@@ -2,15 +2,14 @@
 #include <cmath>
 #include "raylib.h"
 #include "world/textureManager.hpp"
-#include "world/block_type.hpp"
 #include "world/block.hpp"
 #include "world/player.hpp"
 #include "world/world.hpp"
 
 int main(void)
 {
-    const int screenWidth = 1200;
-    const int screenHeight = 675;
+    const int screenWidth = 1800;
+    const int screenHeight = 900;
 
     
     InitWindow(screenWidth, screenHeight, "raylib [core] example - basic window");
@@ -26,10 +25,7 @@ int main(void)
     camera.rotation = 0;
     camera.zoom = 1;
 
-    Block b1(BlockType::Grass);
-    Block b2(BlockType::Dirt);
-
-    World world(textureManager);
+    World world(textureManager, 0);
 
 
     SetTargetFPS(60);
@@ -49,16 +45,6 @@ int main(void)
 
             BeginMode2D(camera);
 
-            // for (int i = -150; i < 150; i++)
-            // {
-            //     b1.draw(textureManager, (Vector2){(float)i, 0.0f});
-
-            //     for (int j = 1; j < 50; j++)
-            //     {
-            //         b2.draw(textureManager, (Vector2){(float)i, (float)j});
-            //     }
-            // }
-
             world.draw(camera);
 
             DrawRectangleLinesEx(
@@ -73,7 +59,6 @@ int main(void)
             
             
             EndMode2D();
-            // DrawText("Congrats! You created your first window!", 190, 200, 20, LIGHTGRAY);
 
             std::string text = "X: " + std::to_string((int)round(player.coords.x / Block::TILE_SIZE)) + "\tY: " + std::to_string((int)round(player.coords.y / Block::TILE_SIZE));
             DrawText(text.c_str(), 20, 20, 20, BLUE);

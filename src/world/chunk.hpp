@@ -12,6 +12,7 @@ class Chunk
     public:
     static constexpr int CHUNK_WIDTH = 16;
     static constexpr int CHUNK_HEIGHT = 200;
+    int DIRT_HEIGHT;
 
     Chunk();
 

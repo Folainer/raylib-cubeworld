@@ -8,7 +8,14 @@ enum class BlockType
     Dirt,
     Oak,
     Leaves,
-    Sand
+    Sand,
+    Stone,
+    Water,
+    WaterSurface,
+    SilverOre,
+    GoldOre,
+    CoalOre,
+    IronOre
 };
 
 #endif

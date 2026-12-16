@@ -1,8 +1,11 @@
 #include "chunk.hpp"
+#include <cmath>
+#include "../utilities/random.hpp"
 
 Chunk::Chunk()
 {
     blocks.fill(BlockType::Air);
+    DIRT_HEIGHT = static_cast<int>(roundf(2.25f * random() + 2.0f));
 }
 
 BlockType Chunk::getBlock(Vector2 coords) const 
