@@ -1,12 +1,14 @@
 #include "world.hpp"
 #include <cmath>
 #include <algorithm>
+#include "../utilities/random.hpp"
 
 void World::generate()
 {
     const int step = 5;
     int previousHeight = heightRandom(AVERAGE_HEIGHT);
     int nextHeight = heightRandom(previousHeight);
+    int prevoiusTreeX = 0;
 
     
     for (int i = 0; i < WORLD_WIDTH; i++)
@@ -40,6 +42,37 @@ void World::generate()
 
             setBlock((Vector2){(float)i, (float)y}, type);
         }
+
+        if (random() < 0.075f && prevoiusTreeX + 5 < i)
+        {
+            generateTree((Vector2){(float)i, (float)surfaceY - 1.0f});
+            prevoiusTreeX = i;
+        }
+    }
+}
+
+void World::generateTree(Vector2 coords)
+{
+    const int disp = (random() > 0.5f) ? 1 : 0;  
+
+    for (int i = coords.x - 2; i <= coords.x + 2; i++)
+    {
+        BlockType type = BlockType::Leaves;
+        setBlock((Vector2){(float)i, (float)coords.y - 2 - disp}, type);
+        setBlock((Vector2){(float)i, (float)coords.y - 3 - disp}, type);
+    }
+
+    for (int i = coords.x - 1; i <= coords.x + 1; i++)
+    {
+        BlockType type = BlockType::Leaves;
+        setBlock((Vector2){(float)i, (float)coords.y - 4 - disp}, type);
+        setBlock((Vector2){(float)i, (float)coords.y - 5 - disp}, type);
+    }
+
+    for (int j = coords.y; j > coords.y - 2 - disp; j--)
+    {
+        BlockType type = BlockType::Oak;
+        setBlock((Vector2){coords.x, (float)j}, type);
     }
 }
 

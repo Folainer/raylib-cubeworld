@@ -32,6 +32,11 @@ int main(void)
 
     while (!WindowShouldClose())
     {
+        if (IsKeyPressed(KEY_F11))
+        {
+            ToggleFullscreen();
+        }
+
         if (IsKeyDown(KEY_RIGHT)) player.coords.x += 2;
         else if (IsKeyDown(KEY_LEFT)) player.coords.x -= 2;
         

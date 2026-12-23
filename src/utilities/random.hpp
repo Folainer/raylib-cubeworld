@@ -1,8 +1,7 @@
 #ifndef RANDOM_HPP
 #define RANDOM_HPP
 
-static float RANDOM_X = 0.73f;
-
+// Returns a uniformly distributed float in [0, 1), like JavaScript Math.random().
 float random();
 
 #endif

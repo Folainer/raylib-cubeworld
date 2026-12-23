@@ -16,6 +16,7 @@ class World
     std::normal_distribution<double> heightOffset;
 
     void generate();
+    void generateTree(Vector2 coords);
     int heightRandom(int currentHeight);
 
     public:
