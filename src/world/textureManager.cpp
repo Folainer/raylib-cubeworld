@@ -64,10 +64,10 @@ Texture2D& TextureManager::getTexture(BlockType type)
         return goldOre;
     case BlockType::CoalOre:
         return coalOre;
-    case BlockType::Water:
-        return water;
-        case BlockType::WaterSurface:
-        default:
+    case BlockType::WaterSurface:
         return waterSurface;
+    case BlockType::Water:
+        default:
+        return water;
     }
 }

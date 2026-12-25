@@ -14,7 +14,8 @@ class Block
     static constexpr int TILE_SIZE = 80;
     Block(BlockType type);
 
-    void draw(TextureManager& manager, Vector2 position);
+    void draw(Vector2 position);
+    static void selectBlock(Vector2 position);
 };
 
 #endif

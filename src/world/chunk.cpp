@@ -30,7 +30,7 @@ void Chunk::draw(TextureManager& textureManager, int chunkX)
             if (type == BlockType::Air) continue;
 
             Block block(type);
-            block.draw(textureManager, pos);
+            block.draw(pos);
         }
     }
 }

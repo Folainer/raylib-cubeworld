@@ -5,6 +5,7 @@
 #include "world/block.hpp"
 #include "world/player.hpp"
 #include "world/world.hpp"
+#include "core/global.hpp"
 
 int main(void)
 {
@@ -14,10 +15,7 @@ int main(void)
     
     InitWindow(screenWidth, screenHeight, "raylib [core] example - basic window");
 
-    TextureManager textureManager;
     textureManager.load();
-
-    Player player;
 
     Camera2D camera = {0};
     camera.target = {player.coords.x + player.size.x / 2.0f, player.coords.y + player.size.y / 2.0f};
@@ -25,7 +23,6 @@ int main(void)
     camera.rotation = 0;
     camera.zoom = 1;
 
-    World world(textureManager, 0);
 
 
     SetTargetFPS(60);
@@ -45,6 +42,8 @@ int main(void)
 
         camera.target = {player.coords.x + player.size.x / 2.0f, player.coords.y + player.size.y / 2.0f};
 
+        Vector2 cursorPosition = GetScreenToWorld2D(GetMousePosition(), camera);
+
         BeginDrawing();
             ClearBackground(RAYWHITE);
 
@@ -57,6 +56,10 @@ int main(void)
                 3.0f,
                 RED
             );
+
+            DrawRectangle(cursorPosition.x - 2, cursorPosition.y - 2, 5, 5, RED);
+            
+            world.select(cursorPosition);
 
             // DrawRectangle(-100, -100, 200, 200, RED);
             // DrawRectangle(100, 300, 100, 100, GREEN);

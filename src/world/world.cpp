@@ -2,6 +2,7 @@
 #include <cmath>
 #include <algorithm>
 #include "../utilities/random.hpp"
+#include "../core/global.hpp"
 
 void World::generate()
 {
@@ -83,9 +84,8 @@ int World::heightRandom(int currentHeight)
     return std::clamp(height, 1, WORLD_HEIGHT - 1);
 }
 
-World::World(TextureManager& textureManager, int seed)
-: textureManager(textureManager),
-  gen(static_cast<std::mt19937::result_type>(seed)),
+World::World(int seed)
+: gen(static_cast<std::mt19937::result_type>(seed)),
   heightOffset(0.0, 2.0)
 {
     for (int i = 0; i < CHUNK_NUM; i++)
@@ -139,5 +139,16 @@ void World::draw(Camera2D& camera)
         if (chunkX < 0 || chunkX >= CHUNK_NUM) continue;
 
         chunks[chunkX].draw(textureManager, chunkX);
+    }
+}
+
+void World::select(Vector2 cursorPosition)
+{
+    const int handDistanse = 300;
+    float distance = Vector2Distance(cursorPosition, Vector2Add(player.coords, Vector2Scale(player.size, 0.5f)));
+
+    if (handDistanse >= distance)
+    {
+        Block::selectBlock(cursorPosition);
     }
 }
