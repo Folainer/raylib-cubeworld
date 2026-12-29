@@ -142,13 +142,33 @@ void World::draw(Camera2D& camera)
     }
 }
 
-void World::select(Vector2 cursorPosition)
+bool World::isSelectable(Vector2 cursorPosition)
 {
-    const int handDistanse = 300;
     float distance = Vector2Distance(cursorPosition, Vector2Add(player.coords, Vector2Scale(player.size, 0.5f)));
 
     if (handDistanse >= distance)
     {
+        return true;
+    }
+    return false;
+}
+
+void World::select(Vector2 cursorPosition)
+{
+    if (isSelectable(cursorPosition))
+    {
         Block::selectBlock(cursorPosition);
+    }
+}
+
+void World::destroy(Vector2 cursorPosition)
+{
+    if (isSelectable(cursorPosition))
+    {
+        Vector2 blockPosition = {
+            std::floor(cursorPosition.x / Block::TILE_SIZE),
+            std::floor(cursorPosition.y / Block::TILE_SIZE)
+        };
+        setBlock(blockPosition, BlockType::Air);
     }
 }

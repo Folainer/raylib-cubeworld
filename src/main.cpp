@@ -5,6 +5,7 @@
 #include "world/block.hpp"
 #include "world/player.hpp"
 #include "world/world.hpp"
+#include "world/blockBreaking.hpp"
 #include "core/global.hpp"
 
 int main(void)
@@ -14,6 +15,8 @@ int main(void)
 
     
     InitWindow(screenWidth, screenHeight, "raylib [core] example - basic window");
+
+    HideCursor();
 
     textureManager.load();
 
@@ -27,8 +30,12 @@ int main(void)
 
     SetTargetFPS(60);
 
+    BlockBreaking breakingManager;
+
     while (!WindowShouldClose())
     {
+        Vector2 cursorPosition = GetScreenToWorld2D(GetMousePosition(), camera);
+
         if (IsKeyPressed(KEY_F11))
         {
             ToggleFullscreen();
@@ -40,9 +47,23 @@ int main(void)
         if (IsKeyDown(KEY_DOWN)) player.coords.y += 2;
         else if (IsKeyDown(KEY_UP)) player.coords.y -= 2;
 
+        if (IsMouseButtonDown(MOUSE_BUTTON_LEFT))
+        {
+            breakingManager.start(cursorPosition);
+            breakingManager.update(GetFrameTime());
+
+            if (breakingManager.isFinished())
+            {
+                world.destroy(cursorPosition);
+            }
+        }
+        else
+        {
+            breakingManager.cancel();
+        }
+
         camera.target = {player.coords.x + player.size.x / 2.0f, player.coords.y + player.size.y / 2.0f};
 
-        Vector2 cursorPosition = GetScreenToWorld2D(GetMousePosition(), camera);
 
         BeginDrawing();
             ClearBackground(RAYWHITE);
@@ -57,7 +78,8 @@ int main(void)
                 RED
             );
 
-            DrawRectangle(cursorPosition.x - 2, cursorPosition.y - 2, 5, 5, RED);
+            DrawRectangle(cursorPosition.x - 1, cursorPosition.y - 9, 3, 19, DARKGRAY);
+            DrawRectangle(cursorPosition.x - 9, cursorPosition.y - 1, 19, 3, DARKGRAY);
             
             world.select(cursorPosition);
 
@@ -68,7 +90,7 @@ int main(void)
             
             EndMode2D();
 
-            std::string text = "X: " + std::to_string((int)round(player.coords.x / Block::TILE_SIZE)) + "\tY: " + std::to_string((int)round(player.coords.y / Block::TILE_SIZE));
+            std::string text = "X: " + std::to_string((int)round(player.coords.x / Block::TILE_SIZE)) + "\tY: " + std::to_string((int)round(player.coords.y / Block::TILE_SIZE)) + "\tP: " + std::to_string(breakingManager.getProgress());
             DrawText(text.c_str(), 20, 20, 20, BLUE);
 
         EndDrawing();
